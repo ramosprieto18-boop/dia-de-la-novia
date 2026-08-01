@@ -8,6 +8,120 @@
 
 <style>
 
+/* POPUP ROMANTICO */
+
+.popup{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(90,0,40,.55);
+
+backdrop-filter:blur(8px);
+
+display:none;
+
+justify-content:center;
+align-items:center;
+
+z-index:100;
+
+
+}
+
+
+
+.popup-box{
+
+width:400px;
+
+background:white;
+
+border-radius:35px;
+
+padding:40px;
+
+text-align:center;
+
+box-shadow:
+0 20px 60px rgba(0,0,0,.4);
+
+animation:entradaPopup .5s;
+
+border:5px solid #ffc1d6;
+
+}
+
+
+
+@keyframes entradaPopup{
+
+from{
+
+transform:scale(.5) rotate(-10deg);
+
+opacity:0;
+
+}
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}
+
+
+
+.popup-box h2{
+
+font-family:"Great Vibes";
+
+font-size:55px;
+
+color:#d81b60;
+
+}
+
+
+
+.popup-box p{
+
+line-height:1.8;
+
+}
+
+
+
+.cerrar{
+
+margin-top:25px;
+
+background:#d81b60;
+
+color:white;
+
+border:none;
+
+padding:12px 35px;
+
+border-radius:30px;
+
+font-size:16px;
+
+cursor:pointer;
+
+}
+
+    
 /* SOBRE DE CARTA ANIMADO */
 
 .sobre{
@@ -292,44 +406,137 @@ margin:10px;
 
 
 
-/* ramo */
+/* RAMO DE ROSAS REALISTA */
 
 .ramo{
-
-margin:40px auto;
-
-width:180px;
-height:180px;
-
-position:relative;
-
+    width:260px;
+    height:260px;
+    margin:30px auto;
+    position:relative;
 }
 
+
+/* tallo */
+
+.tallo{
+    position:absolute;
+    width:12px;
+    height:120px;
+    background:linear-gradient(#388e3c,#1b5e20);
+    bottom:20px;
+    left:125px;
+    border-radius:20px;
+}
+
+
+/* hojas */
+
+.hoja{
+
+position:absolute;
+width:55px;
+height:25px;
+background:#43a047;
+border-radius:100% 0;
+}
+
+
+.hoja1{
+bottom:70px;
+left:60px;
+transform:rotate(-25deg);
+}
+
+
+.hoja2{
+bottom:50px;
+right:60px;
+transform:rotate(160deg);
+}
+
+
+
+/* ROSA */
 
 .rosa{
 
 position:absolute;
 
-width:55px;
-height:55px;
+width:80px;
+height:80px;
 
-background:#d81b60;
+background:
+radial-gradient(circle at 30% 30%,
+#ff80ab,
+#e91e63 50%,
+#880e4f);
 
 border-radius:50%;
 
 box-shadow:
-inset -10px -10px 15px #8b0035;
+inset 15px 10px 20px rgba(255,255,255,.5),
+0 10px 20px rgba(0,0,0,.3);
 
 animation:flor 3s infinite;
 
 }
 
 
-@keyframes flor{
 
-50%{
-transform:scale(1.1);
+.rosa:before,
+.rosa:after{
+
+content:"";
+
+position:absolute;
+
+width:70px;
+height:70px;
+
+background:
+radial-gradient(circle,
+#ff4081,
+#c2185b);
+
+border-radius:50%;
+
 }
+
+
+
+.rosa:before{
+
+top:-20px;
+left:5px;
+
+}
+
+
+
+.rosa:after{
+
+top:15px;
+left:-20px;
+
+}
+
+
+
+.rosa span{
+
+position:absolute;
+
+width:45px;
+height:45px;
+
+background:#ad1457;
+
+border-radius:50%;
+
+left:18px;
+top:18px;
+
+z-index:3;
 
 }
 
@@ -337,82 +544,43 @@ transform:scale(1.1);
 
 .rosa:nth-child(1){
 
-top:30px;
-left:60px;
+left:90px;
+top:20px;
 
 }
 
 
 .rosa:nth-child(2){
 
-top:70px;
-left:20px;
+left:35px;
+top:80px;
 
 }
 
 
 .rosa:nth-child(3){
 
-top:70px;
-left:100px;
+right:35px;
+top:80px;
 
 }
 
 
 .rosa:nth-child(4){
 
-top:100px;
-left:60px;
+left:90px;
+top:120px;
 
 }
 
 
+@keyframes flor{
 
-.tallo{
+50%{
 
-position:absolute;
-
-background:#2e7d32;
-
-width:10px;
-height:90px;
-
-left:85px;
-top:90px;
-
-border-radius:20px;
+transform:scale(1.08) rotate(3deg);
 
 }
-
-
-
-.hoja{
-
-position:absolute;
-
-background:#43a047;
-
-width:35px;
-height:20px;
-
-border-radius:100% 0;
-
-}
-
-
-.hoja1{
-
-top:140px;
-left:35px;
-
-}
-
-
-.hoja2{
-
-top:150px;
-left:100px;
-transform:rotate(180deg);
 
 }
 
@@ -562,19 +730,25 @@ Gracias por hacerme feliz.
 
 </div>
 
-<!-- RAMO -->
-
 <div class="ramo">
 
-<div class="rosa"></div>
-<div class="rosa"></div>
-<div class="rosa"></div>
-<div class="rosa"></div>
+
+<div class="rosa"><span></span></div>
+
+<div class="rosa"><span></span></div>
+
+<div class="rosa"><span></span></div>
+
+<div class="rosa"><span></span></div>
+
 
 <div class="tallo"></div>
 
+
 <div class="hoja hoja1"></div>
+
 <div class="hoja hoja2"></div>
+
 
 </div>
 
@@ -637,7 +811,36 @@ Hecho con mucho amor para ti ❤️
 
 </div>
 
+<div class="popup" id="popup">
 
+<div class="popup-box">
+
+<h2>Celia ❤️</h2>
+
+
+<p>
+Gracias por llegar a mi vida.
+Eres esa persona que hace mis días
+más bonitos y especiales.
+
+<br><br>
+
+Espero seguir creando muchos recuerdos
+contigo.
+
+🌹 Te quiero muchísimo 🌹
+
+</p>
+
+
+<button class="cerrar" onclick="cerrarPopup()">
+Cerrar 💕
+</button>
+
+
+</div>
+
+</div>
 
 <script>
 
@@ -650,12 +853,16 @@ elemento.classList.toggle("abierto");
 
 function sorpresa(){
 
-alert(
-"Celia ❤️\n\nGracias por existir y por hacerme feliz. Espero que este sea solo uno de muchos momentos juntos. Te amo ❤️"
-);
+document.getElementById("popup").style.display="flex";
 
 }
 
+
+function cerrarPopup(){
+
+document.getElementById("popup").style.display="none";
+
+}
 
 
 // corazones
