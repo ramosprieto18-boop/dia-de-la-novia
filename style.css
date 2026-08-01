@@ -94,29 +94,42 @@ button:hover{
     height:100%;
     background:#ffc1d6;
     border-radius:10px;
+    position:absolute;
+    overflow:hidden;   /* Muy importante */
+    z-index:2;
 }
 
 .tapa{
     position:absolute;
     top:0;
+    left:0;
     width:0;
     height:0;
     border-left:125px solid transparent;
     border-right:125px solid transparent;
     border-top:85px solid #ec407a;
     transform-origin:top;
-    transition:1s;
+    transition:.8s;
+    z-index:4;
 }
 
 .carta-real{
     position:absolute;
     background:white;
     width:215px;
+    height:140px;
     left:17px;
     top:20px;
     padding:15px;
     border-radius:10px;
-    transition:1s;
+    text-align:center;
+    font-size:14px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+
+    /* Oculta la carta */
+    transform:translateY(70px);
+    transition:transform .8s ease;
+    z-index:1;
 }
 
 .sobre.abierto .tapa{
