@@ -1,69 +1,249 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Para Celia ❤️</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body{
-            margin:0;
-            font-family:Arial, sans-serif;
-            background:linear-gradient(135deg,#ffe4ec,#fff);
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            height:100vh;
-            text-align:center;
-        }
+<title>Para Celia ❤️</title>
 
-        .card{
-            background:white;
-            padding:40px;
-            border-radius:20px;
-            box-shadow:0 10px 30px rgba(0,0,0,.1);
-            max-width:600px;
-        }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
 
-        h1{
-            color:#ff4f87;
-        }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-        p{
-            color:#555;
-            font-size:18px;
-        }
+body{
+    background: linear-gradient(135deg,#fff,#ffe4ec);
+    font-family:'Poppins',sans-serif;
+    color:#5a3040;
+    overflow-x:hidden;
+}
 
-        button{
-            background:#ff4f87;
-            color:white;
-            border:none;
-            padding:15px 25px;
-            border-radius:10px;
-            cursor:pointer;
-            font-size:18px;
-        }
 
-        button:hover{
-            transform:scale(1.05);
-        }
-    </style>
+/* corazones flotando */
+
+.heart{
+    position:fixed;
+    bottom:-20px;
+    color:#e88aa8;
+    animation: subir 8s linear infinite;
+    opacity:.7;
+}
+
+@keyframes subir{
+    from{
+        transform:translateY(0) rotate(0deg);
+    }
+    to{
+        transform:translateY(-110vh) rotate(360deg);
+    }
+}
+
+
+/* portada */
+
+.container{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+
+.card{
+    background:white;
+    max-width:700px;
+    padding:45px 30px;
+    border-radius:30px;
+    box-shadow:0 10px 40px rgba(0,0,0,.12);
+    animation: aparecer 2s;
+}
+
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:70px;
+    color:#d46a91;
+}
+
+
+h2{
+    margin-top:10px;
+    color:#c69b3c;
+}
+
+
+p{
+    margin-top:25px;
+    line-height:1.8;
+    font-size:18px;
+}
+
+
+.fecha{
+    margin-top:25px;
+    padding:15px;
+    border-radius:20px;
+    background:#fff1f5;
+    color:#b76b83;
+    font-weight:bold;
+}
+
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:15px 35px;
+    background:#d46a91;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    transition:.3s;
+}
+
+
+.btn:hover{
+    background:#b94f76;
+    transform:scale(1.05);
+}
+
+
+.corona{
+    font-size:50px;
+}
+
+footer{
+    margin-top:35px;
+    color:#999;
+}
+
+
+@media(max-width:600px){
+
+h1{
+    font-size:55px;
+}
+
+.card{
+    padding:35px 20px;
+}
+
+p{
+    font-size:16px;
+}
+
+}
+
+</style>
+
 </head>
+
+
 <body>
 
+
+<div class="container">
+
 <div class="card">
-    <h1>Feliz Día de la Novia ❤️</h1>
-    <h2>Celia</h2>
 
-    <p>
-        Gracias por llegar a mi vida y hacer mis días más felices.
-        Este pequeño detalle es para recordarte lo mucho que te amo.
-    </p>
+<div class="corona">❤️</div>
 
-    <button onclick="alert('Te amo muchísimo ❤️')">
-        Ábreme ❤️
-    </button>
+<h1>Celia</h1>
+
+<h2>Feliz Día de la Novia</h2>
+
+
+<p>
+Hoy quiero recordarte lo especial que eres para mí.
+Gracias por llegar a mi vida, por cada sonrisa,
+cada momento y por hacer mis días mucho mejores.
+</p>
+
+
+<p>
+Desde aquel <b>18 de febrero de 2026</b> comenzó una historia
+que quiero seguir construyendo contigo, llena de amor,
+momentos bonitos y muchos recuerdos juntos.
+</p>
+
+
+<div class="fecha">
+Mi persona favorita ❤️
 </div>
+
+
+<a class="btn" onclick="mensaje()">
+Abrir sorpresa
+</a>
+
+
+<footer>
+Con mucho amor para ti, Celia 💕
+</footer>
+
+
+</div>
+
+</div>
+
+
+
+<script>
+
+function mensaje(){
+
+alert("Gracias por ser parte de mi vida ❤️\n\nTe quiero muchísimo Celia, espero que siempre recuerdes lo importante que eres para mí.");
+
+}
+
+
+// crear corazones
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"%";
+
+heart.style.fontSize=(15+Math.random()*30)+"px";
+
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+
+
+document.body.appendChild(heart);
+
+
+setTimeout(()=>{
+heart.remove();
+},9000);
+
+
+},500);
+
+
+</script>
+
 
 </body>
 </html>
